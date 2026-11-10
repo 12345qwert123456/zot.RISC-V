@@ -162,5 +162,4 @@ Report issues with the RISC-V build [here](https://github.com/12345qwert123456/z
 
 ## License
 
-Build scripts and configurations in this repository: MIT License.
-Zot Registry itself: [Apache 2.0](https://github.com/project-zot/zot/blob/main/LICENSE).
+This repository and Zot Registry itself: [Apache 2.0](LICENSE), the same license as [upstream](https://github.com/project-zot/zot/blob/main/LICENSE).

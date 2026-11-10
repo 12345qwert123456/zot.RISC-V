@@ -54,7 +54,14 @@ jobs:
               https://api.github.com/repos/project-zot/zot/releases/latest \
               | jq -r '.tag_name')
           fi
+          # Upstream raises the required Go version without notice (v2.1.16 -> go 1.27),
+          # so build with the Go minor that go.mod of this tag asks for
+          GO_VERSION=$(curl -sf "https://raw.githubusercontent.com/project-zot/zot/${VERSION}/go.mod" \
+            | sed -n 's/^go \([0-9]*\.[0-9]*\).*/\1/p' | head -n1)
+          GO_VERSION="${GO_VERSION:-1.27}"
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "go_version=${GO_VERSION}" >> $GITHUB_OUTPUT
+          echo "Building with Go ${GO_VERSION}"
           echo "Building upstream version: ${VERSION}"
 
       - name: Log in to GHCR
@@ -85,7 +92,9 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          build-args: VERSION=${{ steps.version.outputs.version }}
+          build-args: |
+            VERSION=${{ steps.version.outputs.version }}
+            GO_VERSION=${{ steps.version.outputs.go_version }}
 
       - name: Verify image architecture
         run: |
@@ -93,6 +102,7 @@ jobs:
             --platform linux/riscv64 \
             --load \
             --build-arg VERSION=${{ steps.version.outputs.version }} \
+            --build-arg GO_VERSION=${{ steps.version.outputs.go_version }} \
             -t test-image:riscv64 \
             .
 

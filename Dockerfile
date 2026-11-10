@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 # Zot Registry — linux/riscv64
 # Strategy: native Go cross-compilation (CGO_ENABLED=0)
-# No C toolchain required; Go 1.26 has built-in riscv64 support.
+# No C toolchain required; Go has built-in riscv64 support.
 
 ARG VERSION=v2.1.16
-ARG GO_VERSION=1.26
+ARG GO_VERSION=1.27
 
 # ---------------------------------------------------------------------------
 # Stage 1: Builder
